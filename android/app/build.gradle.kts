@@ -165,6 +165,14 @@ dependencies {
     // V2Downloader.kt takes away the jobs that v2's downloader has left. The same version as
     // background_downloader's own, which brings it into the app.
     implementation("androidx.work:work-runtime:2.11.0")
+        // Mihon / Tachiyomi Extension Host Libraries
+    implementation("com.github.mihonapp:extensions-lib:1.4.4")
+    implementation("com.github.inorichi.injekt:injekt-core:65b0440")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jsoup:jsoup:1.17.2")
+    implementation("io.reactivex:rxjava:1.3.8")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
 }
