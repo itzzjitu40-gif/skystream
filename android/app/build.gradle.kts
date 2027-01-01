@@ -85,8 +85,8 @@ android {
             // proguard-android-optimize.txt rules and rely on the
             // Flutter-provided rules plus our own proguard-rules.pro for
             // plugin-specific keep rules.
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+          isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
