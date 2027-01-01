@@ -30,6 +30,10 @@ val loader = MihonLoader(app)
         MethodChannel(messenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "getExtensions" -> {
+                    if (initError != null) {
+    result.error("INIT_ERROR", initError, null)
+    return@setMethodCallHandler
+                    }
                     executor.execute {
                         try {
                             cachedExtensions = loader.loadInstalledExtensions()
