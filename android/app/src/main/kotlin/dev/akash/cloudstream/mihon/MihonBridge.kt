@@ -19,8 +19,13 @@ object MihonBridge {
     private var cachedExtensions: List<LoadedMihonExtension> = emptyList()
 
     fun register(messenger: BinaryMessenger, app: Application) {
-        MihonInjekt.init(app)
-        val loader = MihonLoader(app)
+        var initError: String? = null
+try {
+    MihonInjekt.init(app)
+} catch (e: Throwable) {
+    initError = "${e.javaClass.simpleName}: ${e.message}"
+}
+val loader = MihonLoader(app)
 
         MethodChannel(messenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
