@@ -205,7 +205,11 @@ class MainActivity : com.lagradost.cloudstream3.MainActivity(), FlutterEngineCon
         }
 
         DeviceStorage.register(messenger, packageManager)
-        MihonBridge.register(messenger, application)
+        try {
+    MihonBridge.register(messenger, application)
+} catch (e: Throwable) {
+    Log.e("MihonBridge", "Mihon init failed", e)
+        }
         V2Downloader.register(messenger, applicationContext)
         BrowserUpdate.register(messenger, this)
         SignIn.register(messenger, this)
