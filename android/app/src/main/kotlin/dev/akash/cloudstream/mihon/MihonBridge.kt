@@ -38,7 +38,7 @@ object MihonBridge {
                                         mapOf(
                                             "id" to src.id.toString(),
                                             "name" to src.name,
-                                            "lang" to src.lang
+                                            "lang" to ((src as? CatalogueSource)?.lang ?: "")
                                         )
                                     }
                                 )
