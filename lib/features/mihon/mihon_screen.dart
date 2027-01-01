@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+typedef MihonMap = Map<String, dynamic>;
+
 class MihonBridge {
   static const _channel = MethodChannel('dev.akash.skystream/mihon');
 
-  static Future<List>> getExtensions() async {
+  static Future<List<MihonMap>> getExtensions() async {
     final res = await _channel.invokeMethod<List<dynamic>>('getExtensions');
     if (res == null) return [];
-    return res.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+    return res.map((e) => MihonMap.from(e as Map)).toList();
   }
 
-  static Future<List>> search(
+  static Future<List<MihonMap>> search(
     String sourceId,
     String query, {
     int page = 1,
@@ -21,10 +23,10 @@ class MihonBridge {
       'page': page,
     });
     if (res == null) return [];
-    return res.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+    return res.map((e) => MihonMap.from(e as Map)).toList();
   }
 
-  static Future<List>> getChapters(
+  static Future<List<MihonMap>> getChapters(
     String sourceId,
     String mangaUrl,
     String mangaTitle,
@@ -35,7 +37,7 @@ class MihonBridge {
       'mangaTitle': mangaTitle,
     });
     if (res == null) return [];
-    return res.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+    return res.map((e) => MihonMap.from(e as Map)).toList();
   }
 
   static Future<List<String>> getPages(
@@ -63,7 +65,7 @@ class MihonScreen extends StatefulWidget {
 class _MihonScreenState extends State<MihonScreen> {
   bool _loading = true;
   String? _error;
-  List> _extensions = [];
+  List<MihonMap> _extensions = [];
 
   @override
   void initState() {
@@ -105,10 +107,12 @@ class _MihonScreenState extends State<MihonScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text('Error: $_error'),
-                ))
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text('Error: $_error'),
+                  ),
+                )
               : _extensions.isEmpty
                   ? const Center(
                       child: Text(
@@ -121,15 +125,19 @@ class _MihonScreenState extends State<MihonScreen> {
                       itemBuilder: (context, index) {
                         final ext = _extensions[index];
                         final sources = (ext['sources'] as List<dynamic>? ?? [])
-                            .map((s) => Map<String, dynamic>.from(s as Map))
+                            .map((s) => MihonMap.from(s as Map))
                             .toList();
                         return ExpansionTile(
                           title: Text(ext['name']?.toString() ?? 'Unknown'),
-                          subtitle: Text('v${ext['versionName'] ?? ''} • ${sources.length} source(s)'),
+                          subtitle: Text(
+                            'v${ext['versionName'] ?? ''} • ${sources.length} source(s)',
+                          ),
                           children: sources.map((src) {
                             return ListTile(
                               title: Text(src['name']?.toString() ?? ''),
-                              subtitle: Text((src['lang']?.toString() ?? '').toUpperCase()),
+                              subtitle: Text(
+                                (src['lang']?.toString() ?? '').toUpperCase(),
+                              ),
                               trailing: const Icon(Icons.chevron_right),
                               onTap: () {
                                 Navigator.push(
@@ -169,7 +177,7 @@ class _MihonSearchScreenState extends State<MihonSearchScreen> {
   final _controller = TextEditingController();
   bool _loading = false;
   String? _error;
-  List> _results = [];
+  List<MihonMap> _results = [];
 
   Future<void> _doSearch() async {
     final q = _controller.text.trim();
@@ -227,7 +235,8 @@ class _MihonSearchScreenState extends State<MihonSearchScreen> {
                     ? Center(child: Text('Error: $_error'))
                     : GridView.builder(
                         padding: const EdgeInsets.all(12),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
                           childAspectRatio: 0.65,
                           crossAxisSpacing: 8,
@@ -305,7 +314,7 @@ class MihonChaptersScreen extends StatefulWidget {
 class _MihonChaptersScreenState extends State<MihonChaptersScreen> {
   bool _loading = true;
   String? _error;
-  List> _chapters = [];
+  List<MihonMap> _chapters = [];
 
   @override
   void initState() {
@@ -445,7 +454,10 @@ class _MihonReaderScreenState extends State<MihonReaderScreen> {
                         errorBuilder: (_, __, ___) => const SizedBox(
                           height: 150,
                           child: Center(
-                            child: Icon(Icons.broken_image, color: Colors.white54),
+                            child: Icon(
+                              Icons.broken_image,
+                              color: Colors.white54,
+                            ),
                           ),
                         ),
                       ),
