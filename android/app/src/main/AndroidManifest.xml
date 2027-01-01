@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <!-- Up to Android 10 (API 29) downloads go into the shared Download folder
          with the storage permission; on 10 that needs
          requestLegacyExternalStorage as well, which 11 and later ignore. From
