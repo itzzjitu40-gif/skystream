@@ -98,3 +98,10 @@
 # ─────────────────────────────────────────────────────────────────────────
 -dontwarn androidx.window.extensions.**
 -dontwarn androidx.window.sidecar.**
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*
+-keep class * extends uy.kohesive.injekt.api.TypeReference { *; }
+-keep class * extends com.fasterxml.jackson.core.type.TypeReference { *; }
+-keep class uy.kohesive.injekt.** { *; }
+-keep class eu.kanade.tachiyomi.** { *; }
+
+
