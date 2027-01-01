@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart' show Icons, MaterialPageRoute;
+import 'package:skystream/features/mihon/mihon_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nightfall/nightfall.dart'
     show
@@ -607,6 +609,17 @@ class _Band extends ConsumerWidget {
       },
       mainAxisSize: MainAxisSize.min,
       children: [
+                          GestureDetector(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const MihonScreen()),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    child: Icon(Icons.menu_book, size: 24),
+                  ),
+                ),
+                SizedBox(width: gap),
+          
         if (name != null)
           Flexible(
             child: NfPickerPill(
