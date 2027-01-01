@@ -166,7 +166,7 @@ dependencies {
     // background_downloader's own, which brings it into the app.
     implementation("androidx.work:work-runtime:2.11.0")
         // Mihon / Tachiyomi Extension Host Libraries
-    implementation("com.github.mihonapp:extensions-lib:1.4.4")
+    implementation("com.github.tachiyomiorg:extensions-lib:1.4.3")
     implementation("uy.kohesive.injekt:injekt-core:1.16.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jsoup:jsoup:1.17.2")
