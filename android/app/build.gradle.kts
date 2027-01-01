@@ -168,7 +168,6 @@ dependencies {
         // Mihon / Tachiyomi Extension Host Libraries
     implementation("com.github.mihonapp:extensions-lib:1.4.4")
     implementation("uy.kohesive.injekt:injekt-core:1.16.1")
-    implementation("uy.kohesive.injekt:injekt-core:1.16.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jsoup:jsoup:1.17.2")
     implementation("io.reactivex:rxjava:1.3.8")
