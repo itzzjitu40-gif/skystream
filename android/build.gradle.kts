@@ -1,7 +1,8 @@
 allprojects {
     repositories {
         google()
-        mavenCentral()
+        mavenCentral() 
+        maven { url = uri("https://jitpack.io") }
         maven {
             url = uri(File(rootProject.projectDir, "../packages/flutter_torrent_server/android/repo"))
         }
