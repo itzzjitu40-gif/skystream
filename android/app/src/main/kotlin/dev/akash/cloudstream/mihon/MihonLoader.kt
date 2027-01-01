@@ -82,9 +82,8 @@ class MihonLoader(private val context: Context) {
                 sources = sources,
                 isNsfw = isNsfw
             )
-        } catch (e: Throwable) {
-            e.printStackTrace()
-            null
+          } catch (e: Throwable) {
+         throw RuntimeException("Load failed (${pkgInfo.packageName}): ${e.javaClass.simpleName}: ${e.message}", e)
         }
     }
 }
