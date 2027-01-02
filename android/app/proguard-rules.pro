@@ -110,6 +110,9 @@
 -keep class rx.** { *; }
 -keep class org.jsoup.** { *; }
 -keep class kotlinx.serialization.** { *; }
+-keep class com.github.dart_lang.jni.** { *; }
+-keep class com.github.dart_lang.jni.JniPlugin { *; }
+
 
 
 
