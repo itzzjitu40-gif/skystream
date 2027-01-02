@@ -49,4 +49,6 @@ abstract class HttpSource : CatalogueSource {
     protected open fun mangaDetailsParse(response: Response): SManga = throw UnsupportedOperationException()
     protected open fun chapterListParse(response: Response): List<SChapter> = throw UnsupportedOperationException()
     protected open fun pageListParse(response: Response): List<Page> = throw UnsupportedOperationException()
+ open fun fetchImageUrl(page: Page): Observable<String> = Observable.just(page.imageUrl ?: page.url)
+ protected open fun imageUrlParse(response: Response): String = throw UnsupportedOperationException()
 }
