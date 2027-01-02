@@ -168,6 +168,7 @@ dependencies {
         // Mihon / Tachiyomi Extension Host Libraries
     implementation("com.github.tachiyomiorg:extensions-lib:1.4.3") {
     exclude(group = "com.github.inorichi.injekt")
+        exclude(group = "androidx.preference")
     }
     implementation("uy.kohesive.injekt:injekt-core:1.16.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
