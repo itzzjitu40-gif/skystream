@@ -103,5 +103,9 @@
 -keep class * extends com.fasterxml.jackson.core.type.TypeReference { *; }
 -keep class uy.kohesive.injekt.** { *; }
 -keep class eu.kanade.tachiyomi.** { *; }
+-keep class eu.kanade.tachiyomi.** { *; }
+-keep interface eu.kanade.tachiyomi.** { *; }
+-keep class uy.kohesive.injekt.** { *; }
+
 
 
