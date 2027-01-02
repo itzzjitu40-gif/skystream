@@ -158,6 +158,7 @@ configurations.configureEach {
     // tests too, and Robolectric's runner cannot start without it.
     if (name.contains("Test") || !name.endsWith("Classpath")) return@configureEach
     exclude(group = "androidx.test", module = "monitor")
+    exclude(group = "androidx.preference", module = "preference")
 }
 
 dependencies {
