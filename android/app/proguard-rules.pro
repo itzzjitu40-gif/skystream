@@ -106,6 +106,10 @@
 -keep class eu.kanade.tachiyomi.** { *; }
 -keep interface eu.kanade.tachiyomi.** { *; }
 -keep class uy.kohesive.injekt.** { *; }
+-keep class okhttp3.** { *; }
+-keep class rx.** { *; }
+-keep class org.jsoup.** { *; }
+-keep class kotlinx.serialization.** { *; }
 
 
 
